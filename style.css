@@ -1,3 +1,10 @@
+:root {
+  --primary: #222;
+  --accent: #f39c12;
+  --light: #fff;
+  --neutral: #f4f4f4;
+}
+
 body {
   font-family: Arial, sans-serif;
   text-align: center;
@@ -5,22 +12,36 @@ body {
   background: #f4f4f4;
 }
 
+header {
+  background: var(--primary);
+  color: var(--light);
+  padding: 2rem 1;
+  border-radius: 10px;
+  margin-bottom: 2rem;
+}
+
 input {
   padding: 0.5rem;
   width: 200px;
+  border-radius: 6px;
+    border: 1px solid #ccc;
 }
 
 button {
-  padding: 0.5rem 1rem;
+  padding: 0.7rem 1.2rem;
   margin-left: 0.5rem;
   cursor: pointer;
-  background: #222;
-  color: #fff;
+  background: var(--accent);
+  color: var(--light);
   border: none;
+  border-radius: 6px;
+  font-weight: bold;
 }
 
 button:hover {
-  background: #444;
+  background: #d67e0b;
+  transform: scale(1.05);
+  transition: all 0.2s ease;
 }
 
 #task-list {
@@ -32,12 +53,31 @@ button:hover {
 #task-list li {
   padding: 0.5rem;
   margin-bottom: 0.5rem;
-  background: #fff;
-  border-radius: 4px;
+  background: var(--light);
+  color: var(--primary);
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
   cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#task-list li:hover {
+  transform: translateY(-3px);
 }
 
 #task-list li.done {
   text-decoration: line-through;
   color: gray;
+  opacity: 0.7;
 }
+
+@media (max-width: 600px) {
+  input  {
+    width: 180px;
+  }
+
+  header {
+    padding: 1.5rem 1rem;
+  }
+}
+
